@@ -1,136 +1,279 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>For Pagluu ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Pagluu ❤️</title>
+
 <style>
-body{margin:0;background:#fff0f5;color:#754258;font-family:Arial;text-align:center}
-.card{background:white;margin:20px auto;padding:24px;border-radius:22px;max-width:700px;width:88%;box-shadow:0 5px 20px #e9b6ca}
-h1,h2{color:#c45180}
-p{line-height:1.8}
-button{background:#e879a2;color:white;border:0;border-radius:25px;padding:14px 20px;font-weight:bold;font-size:15px}
-.scene{background:#ffe4ed;padding:20px;border-radius:15px}
-.board{background:#a74770;color:white;padding:15px;font-size:27px;font-weight:bold}
-.couple{font-size:65px;padding:20px}
-.letter{text-align:left;line-height:1.8}
-.count{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
-.unit{background:#fff0f5;padding:12px;border-radius:12px;min-width:55px}
-.unit b{display:block;font-size:25px;color:#c45180}
-.hidden{display:none}
-.mountain{height:150px;margin:12px 0;border-radius:15px;background:linear-gradient(#b9d9ef 60%,#67977b 60%);clip-path:polygon(0 100%,30% 10%,48% 75%,70% 0,100% 100%)}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:'Trebuchet MS',Arial,sans-serif;
+  color:#65364d;
+  overflow:hidden;
+}
+.screen{
+  display:none;
+  height:100vh;
+  height:100svh;
+  width:100%;
+  padding:25px 18px;
+  overflow-y:auto;
+  text-align:center;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  position:relative;
+  background-size:cover;
+}
+.screen.active{display:flex}
+.content{
+  width:100%;
+  max-width:650px;
+  max-height:90%;
+  overflow-y:auto;
+  padding:25px 20px;
+  border-radius:28px;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(8px);
+  box-shadow:0 10px 35px #7c31552b;
+}
+h1{font-size:clamp(27px,7vw,43px);margin:8px 0 15px}
+h2{font-size:26px}
+p{font-size:17px;line-height:1.75}
+.small{font-size:14px}
+.emoji{font-size:65px;margin:8px}
+button{
+  border:0;
+  border-radius:30px;
+  padding:14px 25px;
+  margin:12px 5px 4px;
+  background:linear-gradient(120deg,#ff6e9f,#c75b9b);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+  box-shadow:0 5px 15px #a43e6a33;
+}
+button:disabled{opacity:.45;cursor:not-allowed}
+.back{background:#a77b9b}
+.dots{margin:15px;color:#b85c85;letter-spacing:5px}
+.letter{text-align:left;white-space:normal}
+.letter p{margin:0 0 15px}
+#s1{background:linear-gradient(140deg,#f9b8cb,#ffe6d4,#f8c8df)}
+#s2{background:linear-gradient(140deg,#f7b6ca,#ffe4d8,#f8c4d9)}
+#s3{background:linear-gradient(140deg,#33285e,#9b5d9f,#f18eb1);color:white}
+#s4{background:linear-gradient(140deg,#f9d5e5,#f5b7ca,#fce6c9)}
+#s5{background:linear-gradient(140deg,#c7e7f2,#f8d5e4,#f7c3cf)}
+#s6{background:linear-gradient(140deg,#f8d1df,#e7d6fa,#fce2cb)}
+#s7{background:linear-gradient(140deg,#f8a9c5,#f7d6e5,#f8c7d2)}
+#s3 .content{background:rgba(35,24,67,.65);color:white}
+#s3 button{background:linear-gradient(120deg,#ffb3ce,#b77aff)}
+.cafe{
+  border:4px solid #fff1e7;
+  border-radius:22px;
+  background:linear-gradient(#fff0df 0 65%,#bd806d 65%);
+  padding:15px;
+  margin:12px 0;
+}
+.sign{
+  display:inline-block;
+  background:#8b4b42;
+  color:#fff5d9;
+  border:4px solid #eac28e;
+  padding:10px 20px;
+  font-size:23px;
+  font-weight:bold;
+  letter-spacing:2px;
+  border-radius:8px;
+}
+.couple{font-size:65px;letter-spacing:8px;margin:12px}
+.table{font-size:43px}
+.mountain{
+  font-size:65px;
+  padding:15px;
+  border-radius:20px;
+  background:linear-gradient(#c8dafa,#f9dce8);
+  margin:10px 0;
+}
+#timer{font-size:clamp(28px,8vw,48px);font-weight:bold;margin:20px 0}
+.footer{font-size:13px;opacity:.8;margin-top:15px}
 </style>
 </head>
+
 <body>
 
-<div class="card">
-<h1>Heyyy, Pagluu! ❤️</h1>
-<div class="scene">
-<div class="board">JAIN MOMOS</div>
-<div class="couple">👧🏻 💗 👦🏻</div>
-🥟 🥟 🥟
-</div>
-<p>Little did we know that one visit to JAIN MOMOS would become such a special memory. ❤️</p>
-<a href="#goodbye">Start our little story ↓</a>
-</div>
+<!-- SCREEN 1: OPENING -->
+<section class="screen active" id="s1">
+  <div class="content">
+    <div class="emoji">☕💕</div>
+    <h1>Our Little Story</h1>
+    <div class="cafe">
+      <div class="sign">JAIN MOMOS</div>
+      <div class="couple">👧🏻 💗 👦🏻</div>
+      <div class="table">🥟 🥟 🥟</div>
+      <p><b>Kannu & Rishii</b></p>
+    </div>
+    <p>Little did we know that one visit to JAIN MOMOS would become such a special memory. ❤️</p>
+    <button onclick="next(1)">Open Our Story ❤️</button>
+    <div class="dots">● ○ ○ ○ ○ ○ ○</div>
+  </div>
+</section>
 
-<div class="card" id="goodbye">
-<h2>Goodbye 2026 ❤️</h2>
-<div class="letter">
-<p>Firstly I just want to say <b>THANK YOU, my Pagluu, for everything.</b> Thank you for supporting me, encouraging me, loving me, helping me, understanding me and always being there for me. Thank you for making me feel special, handling my silly talks and mood swings and for being a part of my life. You might not even realise how much all your little efforts mean to me. I'm genuinely grateful to have you in my life, Rishii. ❤️</p>
+<!-- SCREEN 2: GOODBYE 2026 -->
+<section class="screen" id="s2">
+  <div class="content">
+    <div class="emoji">💌🌷</div>
+    <h1>Goodbye, 2026!</h1>
+    <div class="letter">
+      <p>Firstly I just want to say THANK YOU my Pagluu for everything. Thank you for supporting me, encouraging me, loving me, helping me, understanding me and always being there for me. Thank you for making me feel special, handling my silly talks and mood swings and for being a part of my life. You might not even realise how much all your little efforts mean to me. I'm genuinely grateful to have you in my life, Rishii. ❤️</p>
 
-<p>I know we fight, misunderstandings, silly mistakes and difficult moments. Sometimes we didn't understand each other, sometimes things went wrong, but one thing I'm happy about is that our bond remained the same and became even stronger. No matter how many ups and downs came our way, we kept choosing to understand each other. And I hope we continue doing that, always.</p>
+      <p>I know we fight, have misunderstandings, silly mistakes and difficult moments. Sometimes we didn't understand each other, sometimes things went wrong, but one thing I'm happy about is that our bond remained the same and became even stronger. No matter how many ups and downs came our way, we kept choosing to understand each other. And I hope we continue doing that always.</p>
 
-<p>Bas Aadinath Dada se ek hi pray hai ki humara bond, humara pyaar aur humari understanding din pe din badhti rahe. Hum hamesha ek dusre ke saath rahein, ek dusre ko support karein aur chahe life mein kitni bhi difficulties aayein, kabhi ek dusre se door na ho. I hope we get to celebrate countless more New Years together. 🥹❤️</p>
-</div>
-<h2>Thank you, 2026! ❤️</h2>
-</div>
+      <p>Bas Aadinath Dada se ek hi pray hai ki humara bond, humara pyaar aur humari understanding din pe din badhti rahe. Hum hamesha ek dusre ke saath rahein, ek dusre ko support karein aur chahe life mein kitni bhi difficulties aayein, kabhi ek dusre se door na ho. I hope we get to celebrate countless more New Years together. 🥹❤️</p>
 
-<div class="card">
-<h2>Countdown to 2027 ✨</h2>
-<div class="count">
-<div class="unit"><b id="d">00</b>Days</div>
-<div class="unit"><b id="h">00</b>Hours</div>
-<div class="unit"><b id="m">00</b>Minutes</div>
-<div class="unit"><b id="s">00</b>Seconds</div>
-</div>
-<div id="locked">🔒 Your surprise is waiting for midnight!</div>
-<div id="ready" class="hidden">
-<p>HAPPY NEW YEAR, RISHIIII! 🎉</p>
-<button onclick="showLetter()">Open Your 2027 Surprise, Pagluu! 💌</button>
-</div>
-</div>
+      <p>So here's to us, our silly fights, endless talks, stupid jokes, little moments and a bond that I hope keeps getting stronger with every passing year.</p>
 
-<div id="part2" class="hidden">
-<div class="card">
-<h2>Hello 2027, my Pagluu! 💗</h2>
-<div class="letter">
-<p>And my biggest wish for 2027 is that <b>mera Rishii bhottt happy rahe!</b> I want you to achieve everything you've been working for. I genuinely pray that one day I get to proudly call you an IPS officer. May you achieve your dreams, stay healthy, find peace and make yourself proud.</p>
+      <p><b>Happy New Year, my Pagluuu, my Benduuu, my Rishiiii! ❤️</b></p>
+    </div>
+    <button onclick="next(2)">Let's Welcome 2027 ✨</button>
+    <div class="dots">○ ● ○ ○ ○ ○ ○</div>
+  </div>
+</section>
 
-<p>2026 ki saari bad habits aur negativity ko wahin chhod kar aana, and 2027 mein apni life ki ek best, healthy aur positive beginning karna. Apne goals par focus karna, khud ka dhyan rakhna aur kabhi give up mat karna.</p>
+<!-- SCREEN 3: COUNTDOWN -->
+<section class="screen" id="s3">
+  <div class="content">
+    <div class="emoji">🎆🥂</div>
+    <h1>Welcome, 2027!</h1>
+    <p>A brand new year, a brand new chapter and more memories together. ❤️</p>
+    <h2>Countdown to our new beginning</h2>
+    <div id="timer">Loading...</div>
+    <p id="countMessage">Your next surprise is waiting...</p>
+    <button id="countButton" disabled onclick="next(3)">Continue to Your Surprises 💗</button>
+    <div class="dots">○ ○ ● ○ ○ ○ ○</div>
+  </div>
+</section>
 
-<p><b>I'M SO PROUD OF YOU, BCCHAAA!</b> Proud of your efforts, your growth and the person you're becoming. I know aap bhot try kr rhe sab shi krne ka and you can do it. No matter how long the journey is, I'll always believe in you. ❤️</p>
+<!-- SCREEN 4: PERFUME -->
+<section class="screen" id="s4">
+  <div class="content">
+    <div class="emoji">🧴✨</div>
+    <h1>Introducing...</h1>
+    <h2>Mr. Always Perfectly Perfumed 😂</h2>
+    <div class="couple">👦🏻</div>
+    <div class="emoji">🧴💨🌸</div>
+    <p><b>Rishii without perfume? Impossible! 😂</b></p>
+    <p>Even the perfume probably knows it's a daily responsibility! 🤣</p>
+    <button onclick="next(4)">Next Surprise 😂</button>
+    <div class="dots">○ ○ ○ ● ○ ○ ○</div>
+  </div>
+</section>
 
-<p>Bhale hi main chhoti hu, but I promise I'll always try my best to take care of my Rishi, support him, encourage him and stand by him. Jab tumhe motivation ki zarurat hogi, I'll be there. I'll remind you how capable you are.</p>
+<!-- SCREEN 5: RESTROOM JOKE -->
+<section class="screen" id="s5">
+  <div class="content">
+    <div class="emoji">👀🚪</div>
+    <h1>Where Is Rishii?</h1>
+    <p>Hmmmm... He's missing again!</p>
+    <button onclick="document.getElementById('bathJoke').style.display='block'">Find Rishii 👀</button>
+    <div id="bathJoke" style="display:none">
+      <div class="emoji">🚽😂</div>
+      <h2>GUESS WHAT!</h2>
+      <p><b>Pagluu is on another bathroom break! 😂🚽</b></p>
+      <p>Some things never change, do they? 🤣</p>
+    </div>
+    <button onclick="next(5)">Okay, One Last Thing 💌</button>
+    <div class="dots">○ ○ ○ ○ ● ○ ○</div>
+  </div>
+</section>
 
-<p><b>Aur haan 2026 se Kannu ke liye bhi bhot saara pyaar pack karke lana, okayyy? 😂❤️ Actually bhot saara nahi, jitna ho sake utna extra! Kannu ke pyaar ka quota kabhi full nahi hota, samjhe Pagluuu?</b></p>
+<!-- SCREEN 6: HELLO 2027 LETTER -->
+<section class="screen" id="s6">
+  <div class="content">
+    <div class="emoji">🏔️💗</div>
+    <h1>Hello, 2027!</h1>
+    <div class="mountain">🏔️🏔️🏔️</div>
+    <div class="letter">
+      <p>And my biggest wish for 2027 is that mera Rishii bhottt happy rahe! I want you to achieve everything you've been working for. I genuinely pray that one day I get to proudly call you an IPS officer. May you achieve your dreams, stay healthy, find peace and make yourself proud.</p>
 
-<p>So here's to us, our silly fights, endless talks, stupid jokes, little moments and a bond that I hope keeps getting stronger with every passing year.</p>
-</div>
-</div>
+      <p>2026 ki saari bad habits aur negativity ko wahin chhod kar aana aur 2027 mein apni life ki ek best, healthy aur positive beginning karna. Apne goals par focus karna, khud ka dhyan rakhna aur kabhi give up mat karna.</p>
 
-<div class="card">
-<h2>Rishii without perfume? 😂</h2>
-<div style="font-size:75px">👦🏻 🧴 ✨</div>
-<p>Impossible! Rishii and perfume are inseparable! 😂</p>
-</div>
+      <p>And one thing I really want you to know is that <b>I'M SO PROUD OF YOU, BCCHAAA!</b> Proud of your efforts, your growth and the person you're becoming. Ik aap bhot try kr rhe sab shi krne ka and you can do it. No matter how long the journey is, I'll always believe in you. ❤️</p>
 
-<div class="card">
-<h2>Where is Rishii? 👀</h2>
-<button onclick="document.getElementById('joke').classList.toggle('hidden')">Find Pagluu 😂</button>
-<p id="joke" class="hidden">Guess what... Pagluu is on another bathroom break! 😂🚽</p>
-</div>
+      <p>And yessss one more thing! Bhale hi main chhoti hu but I promise I'll always try my best to take care of my Rishii, support him, encourage him and stand by him. Jab tumhe motivation ki zarurat hogi I'll be there, aur jab tumhe lagega ki things are difficult I'll remind you how capable you are.</p>
 
-<div class="card">
-<h2>A little mountain scenery 🏔️</h2>
-<div class="mountain"></div>
-<div class="mountain"></div>
-</div>
+      <p>Aur haan 2026 se Kannu ke liye bhi bhot saara pyaar pack karke lana okayyy? 😂❤️ Actually bhot saara nahi, jitna ho sake utna extra! Kannu ke pyaar ka quota kabhi full nahi hota, samjhe Pagluuu?</p>
+    </div>
+    <button onclick="next(6)">Open Your Final Surprise 💗</button>
+    <div class="dots">○ ○ ○ ○ ○ ● ○</div>
+  </div>
+</section>
 
-<div class="card">
-<div style="font-size:65px">👧🏻 💗 👦🏻</div>
-<h2>Kannu ♡ Rishii</h2>
-<h1>I LOVE YOU SO MUCHHH, BACCHAAA! 🥹💗</h1>
-<b>Yours, Kannu ❤️</b>
-</div>
-</div>
+<!-- SCREEN 7: FINAL -->
+<section class="screen" id="s7">
+  <div class="content">
+    <div class="emoji">🥹💗✨</div>
+    <h1>Kannu ♡ Rishii</h1>
+    <div class="couple">👧🏻 💞 👦🏻</div>
+    <h2>Happy New Year, Pagluuu!</h2>
+    <p>Here's to more laughter, more silly fights, more memories and countless beautiful moments together. ❤️</p>
+    <h1>I LOVE YOU SO MUCHHH, BACCHAAA! 🥹💗</h1>
+    <p><b>Yours, Kannu ❤️</b></p>
+    <div class="emoji">💐💌🧸</div>
+    <p class="footer">Made with lots and lots of love, just for you.</p>
+  </div>
+</section>
 
 <script>
+let current=1;
+
+function showScreen(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  current=n;
+}
+
+function next(n){
+  if(n===3 && !unlocked){
+    return;
+  }
+  showScreen(n+1);
+}
+
 const target=new Date("2027-01-01T00:00:00+05:30").getTime();
-function update(){
-let x=target-Date.now();
-if(x<=0){
-["d","h","m","s"].forEach(i=>document.getElementById(i).innerText="00");
-document.getElementById("locked").classList.add("hidden");
-document.getElementById("ready").classList.remove("hidden");
-return;
+let unlocked=false;
+
+function updateCountdown(){
+  const now=Date.now();
+  const distance=target-now;
+  const timer=document.getElementById("timer");
+  const message=document.getElementById("countMessage");
+  const button=document.getElementById("countButton");
+
+  if(distance<=0){
+    unlocked=true;
+    timer.innerHTML="🎉 HAPPY NEW YEAR 2027! 🎉";
+    message.innerHTML="Your surprises are finally unlocked, Pagluu! ❤️";
+    button.disabled=false;
+    return;
+  }
+
+  const days=Math.floor(distance/(1000*60*60*24));
+  const hours=Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const mins=Math.floor((distance%(1000*60*60))/(1000*60));
+  const secs=Math.floor((distance%(1000*60))/1000);
+
+  timer.innerHTML=days+"d "+hours+"h "+mins+"m "+secs+"s";
+  message.innerHTML="A little more waiting for your 2027 surprise... 💗";
+  button.disabled=true;
 }
-let days=Math.floor(x/86400000);x%=86400000;
-let hours=Math.floor(x/3600000);x%=3600000;
-let mins=Math.floor(x/60000);x%=60000;
-let secs=Math.floor(x/1000);
-document.getElementById("d").innerText=days;
-document.getElementById("h").innerText=hours;
-document.getElementById("m").innerText=mins;
-document.getElementById("s").innerText=secs;
-}
-function showLetter(){
-if(Date.now()<target)return;
-document.getElementById("part2").classList.remove("hidden");
-document.getElementById("part2").scrollIntoView({behavior:"smooth"});
-}
-update();setInterval(update,1000);
+
+updateCountdown();
+setInterval(updateCountdown,1000);
 </script>
+
 </body>
 </html>
